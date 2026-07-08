@@ -1,41 +1,32 @@
-import React, { useEffect, useState } from "react";
-
+// Hero banner: fetches a random Netflix Original and displays it with Play/Info buttons
+import { useEffect, useState } from "react";
 import NetflixBannerLogo from "../../assets/image/logo.png";
-
 import { Play, Info } from "lucide-react";
-
 import styles from "./Banner.module.css";
-
-import { movieInstance } from "../../Utility/MovieInstance";
-
-
-import requests from "../../Utility/requestUrls"
-
+import { movieInstance } from "../../Utility/movieinstance";
+import requests from "../../Utility/requestUrls";
 
 const BANNER_BASE = "https://image.tmdb.org/t/p/original/";
 
 function Banner() {
   const [bannerImage, setBannerImage] = useState({});
 
+  // Fetch Netflix Originals and pick a random one for the hero banner
   useEffect(() => {
     async function fetchBannerImage() {
       try {
         const request = await movieInstance.get(requests.fetchNetflixOriginals);
-
         setBannerImage(
-          request.data.results[
-            Math.floor(Math.random() * request.data.results.length)
-          ],
+          request.data.results[Math.floor(Math.random() * request.data.results.length)],
         );
       } catch (error) {
-        console.log("Error fetching banner image:", error);
+        console.error("Error fetching banner image:", error);
       }
     }
-
     fetchBannerImage();
   }, []);
 
-  // truncate text
+  // Truncate overview text to n characters
   function truncate(str, n) {
     return str?.length > n ? str.slice(0, n - 1) + "..." : str;
   }
@@ -50,36 +41,21 @@ function Banner() {
       }}
     >
       <div className={styles.contents}>
-        {/* Netflix Logo */}
-        <img
-          className={styles.logoImg}
-          src={NetflixBannerLogo}
-          alt="Netflix Logo"
-        />
-
-        {/* Title */}
+        <img className={styles.logoImg} src={NetflixBannerLogo} alt="Netflix Logo" />
         <h1 className={styles.title}>{bannerImage?.original_name}</h1>
-
-        {/* Description */}
-        <h1 className={styles.description}>
-          {truncate(bannerImage?.overview, 120)}
-        </h1>
-
-        {/* Buttons */}
+        <h1 className={styles.description}>{truncate(bannerImage?.overview, 120)}</h1>
         <div className={styles.buttonContainer}>
           <button className={styles.button}>
             <Play size={30} />
             Play
           </button>
-
           <button className={styles.button}>
             <Info size={30} />
             My List
           </button>
         </div>
       </div>
-
-      {/* Fade Bottom */}
+      {/* Gradient fade at the bottom */}
       <div className={styles.fadeBottom}></div>
     </div>
   );

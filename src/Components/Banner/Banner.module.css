@@ -1,3 +1,4 @@
+/* Hero banner: full-width background with gradient fade */
 .banner {
   background-image: url("../../assets/image/banner.jpeg");
   background-position: center center;
@@ -35,6 +36,7 @@
   margin-bottom: 1rem;
 }
 
+/* Play and My List buttons */
 .button {
   display: inline-flex;
   align-items: center;
@@ -60,6 +62,7 @@
   transition: all 0.2s;
 }
 
+/* Bottom gradient fade into content */
 .fadeBottom {
   height: 11rem;
   background-image: linear-gradient(

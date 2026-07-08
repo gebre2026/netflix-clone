@@ -1,4 +1,4 @@
-import React from "react";
+// Footer with social icons and a grid of informational links
 import styles from "./Footer.module.css";
 import { FaFacebookF, FaInstagram, FaTwitter, FaYoutube } from "react-icons/fa";
 
@@ -13,39 +13,25 @@ const Footer = () => {
   return (
     <footer className={styles.footer}>
       <div className={styles.container}>
-        {/* Social Icons */}
+        {/* Social media icons */}
         <div className={styles.socialIcons}>
-          <a href="/" aria-label="Facebook">
-            <FaFacebookF />
-          </a>
-
-          <a href="/" aria-label="Instagram">
-            <FaInstagram />
-          </a>
-
-          <a href="/" aria-label="Twitter">
-            <FaTwitter />
-          </a>
-
-          <a href="/" aria-label="YouTube">
-            <FaYoutube />
-          </a>
+          <a href="/" aria-label="Facebook"><FaFacebookF /></a>
+          <a href="/" aria-label="Instagram"><FaInstagram /></a>
+          <a href="/" aria-label="Twitter"><FaTwitter /></a>
+          <a href="/" aria-label="YouTube"><FaYoutube /></a>
         </div>
 
-        {/* Footer Links */}
+        {/* Footer link grid */}
         <div className={styles.linkGrid}>
           {footerLinks.map((column, index) => (
             <div key={index} className={styles.linkColumn}>
               {column.map((link, idx) => (
-                <a key={idx} href="/" className={styles.footerLink}>
-                  {link}
-                </a>
+                <a key={idx} href="/" className={styles.footerLink}>{link}</a>
               ))}
             </div>
           ))}
         </div>
 
-        {/* Copyright */}
         <p className={styles.copyText}>© 1997-2026 Netflix, Inc.</p>
       </div>
     </footer>

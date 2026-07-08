@@ -1,23 +1,32 @@
 .title {
   color: white;
+  padding-left: 50px;
 }
 
 /* Make wrapper stable */
 .Row {
   position: relative;
+  overflow: visible;
 }
 
 /* Swiper container */
 .Row :global(.swiper) {
-  height: 265px;
-  padding: 0 50px; 
+  height: 300px;
+  padding: 0 50px;
+  overflow: visible;
 }
 
 /* Slides */
 .Row :global(.swiper-slide) {
   display: flex;
   align-items: center;
-  height: 100%; /* remove 130% */
+  height: auto;
+  overflow: visible;
+}
+
+/* Override Swiper wrapper overflow */
+.Row :global(.swiper-wrapper) {
+  overflow: visible;
 }
 
 /* Navigation buttons base style */
