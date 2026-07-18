@@ -2,8 +2,8 @@
 import { useEffect, useState } from "react";
 import styles from "./DisplayRow.module.css";
 import SlideShow from "../SlideShow/SlideShow";
-import { movieInstance } from "../../Utility/MovieInstance";
-import requests from "../../Utility/RequestUrls";
+import { movieInstance } from "../../Utility/movieinstance";
+import requests from "../../Utility/requestUrls";
 
 function DisplayRow() {
   const [movies, setMovies] = useState({
@@ -12,6 +12,7 @@ function DisplayRow() {
     topRated: [],
     action: [],
   });
+  const [error, setError] = useState(null);
 
   // Fetch all categories in parallel on mount
   useEffect(() => {
@@ -33,10 +34,19 @@ function DisplayRow() {
         });
       } catch (error) {
         console.error("Error fetching movies:", error);
+        setError("Failed to load movies. Please try again later.");
       }
     }
     fetchMovies();
   }, []);
+
+  if (error) {
+    return (
+      <div style={{ padding: "2rem", textAlign: "center" }}>
+        <p style={{ color: "white" }}>{error}</p>
+      </div>
+    );
+  }
 
   return (
     <div className={styles.mainWrapper}>

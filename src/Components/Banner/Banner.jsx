@@ -3,13 +3,14 @@ import { useEffect, useState } from "react";
 import NetflixBannerLogo from "../../assets/image/logo.png";
 import { Play, Info } from "lucide-react";
 import styles from "./Banner.module.css";
-import { movieInstance } from "../../Utility/MovieInstance";
-import requests from "../../Utility/RequestUrls";
+import { movieInstance } from "../../Utility/movieinstance";
+import requests from "../../Utility/requestUrls";
 
 const BANNER_BASE = "https://image.tmdb.org/t/p/original/";
 
 function Banner() {
-  const [bannerImage, setBannerImage] = useState({});
+  const [bannerImage, setBannerImage] = useState(null);
+  const [error, setError] = useState(null);
 
   // Fetch Netflix Originals and pick a random one for the hero banner
   useEffect(() => {
@@ -21,6 +22,7 @@ function Banner() {
         );
       } catch (error) {
         console.error("Error fetching banner image:", error);
+        setError("Failed to load content. Please try again later.");
       }
     }
     fetchBannerImage();
@@ -29,6 +31,18 @@ function Banner() {
   // Truncate overview text to n characters
   function truncate(str, n) {
     return str?.length > n ? str.slice(0, n - 1) + "..." : str;
+  }
+
+  if (error) {
+    return (
+      <div className={styles.banner} style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <p style={{ color: "white", fontSize: "1.2rem" }}>{error}</p>
+      </div>
+    );
+  }
+
+  if (!bannerImage) {
+    return <div className={styles.banner}></div>;
   }
 
   return (

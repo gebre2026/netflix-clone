@@ -1,4 +1,3 @@
-// Axios instance for TMDB API requests
 import axios from "axios";
 
 const movieInstance = axios.create({

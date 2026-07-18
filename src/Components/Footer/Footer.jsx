@@ -32,7 +32,8 @@ const Footer = () => {
           ))}
         </div>
 
-        <p className={styles.copyText}>© 1997-2026 Netflix, Inc.</p>
+        <p className={styles.copyText}>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+        <p className={styles.copyText}>© 2026 Gebrehiwet. All rights reserved.</p>
       </div>
     </footer>
   );
