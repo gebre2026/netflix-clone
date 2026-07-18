@@ -2,8 +2,8 @@
 import { useEffect, useState } from "react";
 import styles from "./DisplayRow.module.css";
 import SlideShow from "../SlideShow/SlideShow";
-import { movieInstance } from "../../Utility/movieinstance";
-import requests from "../../Utility/requestUrls";
+import { movieInstance } from "../../Utility/MovieInstance";
+import requests from "../../Utility/RequestUrls";
 
 function DisplayRow() {
   const [movies, setMovies] = useState({

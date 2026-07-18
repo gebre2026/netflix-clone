@@ -3,8 +3,8 @@ import { useEffect, useState } from "react";
 import NetflixBannerLogo from "../../assets/image/logo.png";
 import { Play, Info } from "lucide-react";
 import styles from "./Banner.module.css";
-import { movieInstance } from "../../Utility/movieinstance";
-import requests from "../../Utility/requestUrls";
+import { movieInstance } from "../../Utility/MovieInstance";
+import requests from "../../Utility/RequestUrls";
 
 const BANNER_BASE = "https://image.tmdb.org/t/p/original/";
 
